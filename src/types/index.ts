@@ -67,6 +67,20 @@ export interface HistogramData {
   luminance: number[];
 }
 
+/** View transform for preview (not applied to export) */
+export interface ViewTransform {
+  /** Zoom level (0.25 to 4) */
+  zoom: number;
+  /** Rotation in degrees (0, 90, 180, 270) */
+  rotation: number;
+}
+
+/** Default view transform values */
+export const DEFAULT_VIEW_TRANSFORM: ViewTransform = {
+  zoom: 1,
+  rotation: 0,
+};
+
 /** Export format options */
 export type ExportFormat = "jpeg" | "png" | "webp";
 

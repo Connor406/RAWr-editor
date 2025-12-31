@@ -1,10 +1,12 @@
-import { Adjustments } from "../types";
+import { Adjustments, ViewTransform } from "../types";
 import ToneCurve from "./ToneCurve";
 
 interface ChannelEditorProps {
   adjustments: Adjustments;
   onAdjustmentChange: <K extends keyof Adjustments>(key: K, value: Adjustments[K]) => void;
   disabled: boolean;
+  viewTransform: ViewTransform;
+  onViewTransformChange: (key: keyof ViewTransform, value: number) => void;
 }
 
 interface SliderProps {
@@ -39,9 +41,48 @@ function Slider({ label, value, min, max, step = 1, onChange, disabled, color }:
   );
 }
 
-function ChannelEditor({ adjustments, onAdjustmentChange, disabled }: ChannelEditorProps) {
+function ChannelEditor({
+  adjustments,
+  onAdjustmentChange,
+  disabled,
+  viewTransform,
+  onViewTransformChange,
+}: ChannelEditorProps) {
+  const rotationOptions = [0, 90, 180, 270];
+
   return (
     <div className="channel-editor">
+      {/* View Controls (Zoom/Rotation) */}
+      <div className="panel">
+        <h3 className="panel-title">View</h3>
+        <Slider
+          label="Zoom"
+          value={Math.round(viewTransform.zoom * 100)}
+          min={25}
+          max={400}
+          step={25}
+          onChange={(v) => onViewTransformChange("zoom", v / 100)}
+          disabled={false}
+        />
+        <div className="slider-control">
+          <div className="slider-header">
+            <label>Rotation</label>
+            <span className="slider-value">{viewTransform.rotation}°</span>
+          </div>
+          <div className="rotation-buttons">
+            {rotationOptions.map((angle) => (
+              <button
+                key={angle}
+                className={`rotation-btn ${viewTransform.rotation === angle ? "active" : ""}`}
+                onClick={() => onViewTransformChange("rotation", angle)}
+              >
+                {angle}°
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
       {/* Basic Adjustments */}
       <div className="panel">
         <h3 className="panel-title">Basic</h3>

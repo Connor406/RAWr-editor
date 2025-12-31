@@ -1,5 +1,7 @@
 # RAWr Editor
 
+![RAWr Editor Preview](preview.png)
+
 A fast, native photo editing application built with Tauri, React, and Rust. Features RAW file support, real-time adjustments, and a professional-grade tone curve.
 
 ## Features

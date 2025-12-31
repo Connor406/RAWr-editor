@@ -1,4 +1,4 @@
-import { ImageData } from "../types";
+import { ImageData, ViewTransform } from "../types";
 
 interface ImageCanvasProps {
   imageUrl: string | null;
@@ -6,9 +6,10 @@ interface ImageCanvasProps {
   isLoading: boolean;
   isProcessing?: boolean;
   error: string | null;
+  viewTransform?: ViewTransform;
 }
 
-function ImageCanvas({ imageUrl, imageData, isLoading, isProcessing, error }: ImageCanvasProps) {
+function ImageCanvas({ imageUrl, imageData, isLoading, isProcessing, error, viewTransform }: ImageCanvasProps) {
   if (error) {
     return (
       <div className="image-canvas">
@@ -56,10 +57,23 @@ function ImageCanvas({ imageUrl, imageData, isLoading, isProcessing, error }: Im
     );
   }
 
+  const transformStyle = viewTransform
+    ? {
+        transform: `scale(${viewTransform.zoom}) rotate(${viewTransform.rotation}deg)`,
+        transformOrigin: "center",
+        transition: "transform 0.15s ease",
+      }
+    : undefined;
+
   return (
     <div className="image-canvas">
       <div className="canvas-container">
-        <img src={imageUrl} alt={imageData.file_name} className="preview-image" />
+        <img
+          src={imageUrl}
+          alt={imageData.file_name}
+          className="preview-image"
+          style={transformStyle}
+        />
         {isProcessing && (
           <div className="processing-overlay">
             <div className="processing-spinner" />
