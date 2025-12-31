@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4a9eff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2d7dd2;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="dinoGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#2d8a4e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1e6b3a;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background circle -->
+  <circle cx="256" cy="256" r="240" fill="url(#bgGrad)"/>
+
+  <!-- T-Rex body -->
+  <ellipse cx="280" cy="320" rx="95" ry="75" fill="url(#dinoGrad)"/>
+
+  <!-- T-Rex tail -->
+  <path d="M 185 320 Q 120 310 80 360 Q 100 340 140 335 Q 160 330 185 330 Z" fill="url(#dinoGrad)"/>
+
+  <!-- T-Rex leg back -->
+  <path d="M 240 380 L 230 440 L 215 440 L 210 445 L 245 445 L 250 440 L 250 380 Z" fill="#1e6b3a"/>
+
+  <!-- T-Rex leg front -->
+  <path d="M 300 380 L 295 440 L 280 440 L 275 445 L 310 445 L 315 440 L 310 380 Z" fill="url(#dinoGrad)"/>
+
+  <!-- T-Rex neck -->
+  <path d="M 340 280 Q 370 240 365 190 Q 360 200 350 200 Q 340 240 320 270 Z" fill="url(#dinoGrad)"/>
+
+  <!-- T-Rex head -->
+  <ellipse cx="380" cy="165" rx="55" ry="45" fill="url(#dinoGrad)"/>
+
+  <!-- T-Rex snout -->
+  <path d="M 410 150 Q 445 145 450 165 Q 445 180 420 180 Q 415 165 410 150 Z" fill="url(#dinoGrad)"/>
+
+  <!-- T-Rex eye -->
+  <circle cx="395" cy="150" r="12" fill="white"/>
+  <circle cx="398" cy="150" r="7" fill="#1a1a1a"/>
+  <circle cx="400" cy="148" r="2" fill="white"/>
+
+  <!-- T-Rex teeth -->
+  <path d="M 420 172 L 423 180 L 428 172 L 431 180 L 436 172 L 439 180 L 444 175" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- T-Rex tiny arm holding camera -->
+  <path d="M 320 290 Q 300 280 280 285 L 275 275 Q 300 265 325 280 Z" fill="url(#dinoGrad)"/>
+
+  <!-- Camera body -->
+  <rect x="200" cy="240" y="245" width="85" height="60" rx="8" fill="#2a2a2a"/>
+
+  <!-- Camera grip -->
+  <rect x="195" y="250" width="15" height="50" rx="4" fill="#1a1a1a"/>
+
+  <!-- Camera lens outer -->
+  <circle cx="250" cy="275" r="28" fill="#1a1a1a"/>
+
+  <!-- Camera lens middle -->
+  <circle cx="250" cy="275" r="22" fill="#2a2a2a"/>
+
+  <!-- Camera lens inner -->
+  <circle cx="250" cy="275" r="16" fill="#1a1a1a"/>
+
+  <!-- Camera lens glass -->
+  <circle cx="250" cy="275" r="12" fill="#3a5a7a"/>
+
+  <!-- Camera lens reflection -->
+  <ellipse cx="246" cy="271" rx="5" ry="3" fill="rgba(255,255,255,0.3)"/>
+
+  <!-- Camera viewfinder -->
+  <rect x="235" y="238" width="25" height="12" rx="2" fill="#1a1a1a"/>
+
+  <!-- Camera flash -->
+  <rect x="265" y="248" width="15" height="10" rx="2" fill="#4a4a4a"/>
+
+  <!-- Camera shutter button -->
+  <circle cx="275" cy="243" r="5" fill="#ff5555"/>
+
+  <!-- Small claw on arm -->
+  <path d="M 273 276 L 268 272 M 273 280 L 267 280 M 273 284 L 268 288" stroke="#1e6b3a" stroke-width="3" stroke-linecap="round"/>
+</svg>
