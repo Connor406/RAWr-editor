@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useImageState } from "../hooks/useImageState";
 import { useTauriCommands } from "../hooks/useTauriCommands";
 import { calculateAutoAdjustments } from "../utils/autoAdjust";
-import { Adjustments } from "../types";
+import { Adjustments, ViewTransform, DEFAULT_VIEW_TRANSFORM } from "../types";
 import ImageCanvas from "./ImageCanvas";
 import Sidebar from "./Sidebar";
 import Toolbar from "./Toolbar";
@@ -29,6 +29,9 @@ function App() {
 
   // Track when adjustments are being processed
   const [isProcessing, setIsProcessing] = useState(false);
+
+  // View transform state (zoom/rotation - preview only)
+  const [viewTransform, setViewTransform] = useState<ViewTransform>(DEFAULT_VIEW_TRANSFORM);
 
   // Handle opening an image
   const handleOpenImage = useCallback(async () => {
@@ -111,6 +114,19 @@ function App() {
     setAdjustments(autoAdjustments);
   }, [state.histogram, setAdjustments]);
 
+  // Handle view transform changes (zoom/rotation)
+  const handleViewTransformChange = useCallback(
+    (key: keyof ViewTransform, value: number) => {
+      setViewTransform((prev) => ({ ...prev, [key]: value }));
+    },
+    []
+  );
+
+  // Reset view transform when opening a new image
+  const handleResetViewTransform = useCallback(() => {
+    setViewTransform(DEFAULT_VIEW_TRANSFORM);
+  }, []);
+
   // Handle export
   const handleExport = useCallback(
     async (format: "jpeg" | "png" | "webp", quality: number) => {
@@ -143,6 +159,7 @@ function App() {
           isLoading={state.isLoading}
           isProcessing={isProcessing}
           error={state.error}
+          viewTransform={viewTransform}
         />
         <Sidebar
           adjustments={state.adjustments}
@@ -151,6 +168,8 @@ function App() {
           onReset={handleResetAdjustments}
           onAuto={handleAutoAdjustments}
           disabled={!state.imageData}
+          viewTransform={viewTransform}
+          onViewTransformChange={handleViewTransformChange}
         />
       </div>
     </div>

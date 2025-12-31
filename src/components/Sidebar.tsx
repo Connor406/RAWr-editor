@@ -1,4 +1,4 @@
-import { Adjustments, HistogramData } from "../types";
+import { Adjustments, HistogramData, ViewTransform } from "../types";
 import ChannelEditor from "./ChannelEditor";
 import Histogram from "./Histogram";
 
@@ -9,6 +9,8 @@ interface SidebarProps {
   onReset: () => void;
   onAuto: () => void;
   disabled: boolean;
+  viewTransform: ViewTransform;
+  onViewTransformChange: (key: keyof ViewTransform, value: number) => void;
 }
 
 function Sidebar({
@@ -18,6 +20,8 @@ function Sidebar({
   onReset,
   onAuto,
   disabled,
+  viewTransform,
+  onViewTransformChange,
 }: SidebarProps) {
   return (
     <aside className="sidebar">
@@ -49,6 +53,8 @@ function Sidebar({
           adjustments={adjustments}
           onAdjustmentChange={onAdjustmentChange}
           disabled={disabled}
+          viewTransform={viewTransform}
+          onViewTransformChange={onViewTransformChange}
         />
       </div>
     </aside>
